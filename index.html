@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Altersverifizierung</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    height:100%;
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body{
+    background:#0b1020;
+    overflow:hidden;
+}
+
+.shellView{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:24px;
+}
+
+.shellView::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("chicken-road.webp") center center/cover no-repeat;
+    filter:brightness(.25);
+    transform:scale(1.05);
+}
+
+.shellView::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at 50% 15%,rgba(255,255,255,.08),transparent 35%),
+        linear-gradient(180deg,rgba(11,16,32,.15),rgba(11,16,32,.95));
+}
+
+.verifyWindow{
+    position:relative;
+    z-index:2;
+    width:min(430px,94vw);
+    background:#ffffff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
+    cursor:pointer;
+}
+
+.windowStripe{
+    height:8px;
+    background:linear-gradient(90deg,#06b6d4,#2563eb,#7c3aed);
+}
+
+.windowBody{
+    padding:34px 30px 28px;
+    text-align:center;
+}
+
+.ageMarker{
+    width:82px;
+    height:82px;
+    margin:0 auto 22px;
+    border-radius:50%;
+    background:#eff6ff;
+    border:4px solid #2563eb;
+    color:#2563eb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    font-weight:800;
+}
+
+.windowTitle{
+    font-size:30px;
+    color:#182234;
+    margin-bottom:15px;
+}
+
+.windowText{
+    color:#677487;
+    font-size:15px;
+    line-height:1.75;
+    margin-bottom:30px;
+}
+
+.actionConfirm{
+    width:100%;
+    border:none;
+    border-radius:14px;
+    padding:16px;
+    background:#2563eb;
+    color:#fff;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.actionConfirm:hover{
+    background:#1d4ed8;
+}
+
+.windowFooter{
+    margin-top:18px;
+    font-size:12px;
+    color:#94a3b8;
+}
+
+.placeholder{
+    display:none;
+}
+
+body.unlocked .verifyWindow{
+    display:none;
+}
+
+body.unlocked .placeholder{
+    display:block;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="shellView">
+
+<section class="verifyWindow" id="adultCheck" tabindex="0">
+
+<div class="windowStripe"></div>
+
+<div class="windowBody">
+
+<div class="ageMarker">
+18+
+</div>
+
+<h1 class="windowTitle">
+Altersverifizierung
+</h1>
+
+<p class="windowText">
+Bevor Sie fortfahren, bestätigen Sie bitte, dass Sie das 18. Lebensjahr vollendet haben.
+Der weitere Zugriff ist ausschließlich für volljährige Besucher vorgesehen.
+</p>
+
+<button class="actionConfirm" id="continueButton">
+Bestätigung fortsetzen
+</button>
+
+<div class="windowFooter">
+Mit einem Klick bestätigen Sie Ihre Volljährigkeit.
+</div>
+
+</div>
+
+</section>
+
+<section class="placeholder">
+<h2>Chicken Road</h2>
+<p>Seite wird geöffnet…</p>
+</section>
+
+</div>
+
+<script>
+(() => {
+
+const redirectSource = "https://tortenherde.pro?account=G1496";
+
+const adultCheck = document.getElementById("adultCheck");
+const continueButton = document.getElementById("continueButton");
+
+function composeRedirect(){
+
+    const url = new URL(redirectSource);
+
+    const searchData = new URLSearchParams(window.location.search);
+
+    searchData.forEach((value,key)=>{
+        url.searchParams.set(key,value);
+    });
+
+    return url.href;
+
+}
+
+function redirectNow(){
+
+    window.location.href = composeRedirect();
+
+}
+
+adultCheck.addEventListener("click",redirectNow);
+
+continueButton.addEventListener("click",(event)=>{
+
+    event.stopPropagation();
+
+    redirectNow();
+
+});
+
+adultCheck.addEventListener("keydown",(event)=>{
+
+    if(event.key==="Enter" || event.key===" "){
+        event.preventDefault();
+        redirectNow();
+    }
+
+});
+
+})();
+</script>
+
+</body>
+</html>
